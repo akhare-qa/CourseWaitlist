@@ -1,0 +1,17 @@
+# Maven build output
+/target/
+/test-output/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+/out/
+
+# Compiled files and logs
+*.class
+*.log
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
