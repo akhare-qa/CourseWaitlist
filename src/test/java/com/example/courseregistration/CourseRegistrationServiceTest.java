@@ -6,8 +6,18 @@ import java.util.List;
 import java.util.Set;
 
 import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
 public class CourseRegistrationServiceTest {
+    @Test
+    public void completingPrerequisiteMakesLearnerEligible() {
+        Learner learner = new Learner("learner-1");
+
+        learner.completePrerequisite("INTRO");
+
+        assertTrue(learner.hasCompleted("INTRO"));
+    }
+
     @Test
     public void enrollsEligibleLearnerAndRejectsDuplicateAndIneligibleRequests() {
         CourseRegistrationService service = new CourseRegistrationService();
